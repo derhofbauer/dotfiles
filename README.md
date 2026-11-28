@@ -46,6 +46,7 @@ Then enable the bundled git hooks from the repository root:
 git config core.hooksPath .githooks
 ```
 
-Now every `git commit` runs `trufflehog filesystem . --fail` first and aborts if it
-reports any findings. For a one-off false positive you can bypass the hook with
-`git commit --no-verify`.
+Now every `git commit` runs `trufflehog --no-update filesystem . --fail` first and
+aborts if it reports any findings (`--no-update` stops the binary from trying to
+self-update, which fails on read-only installs). For a one-off false positive you
+can bypass the hook with `git commit --no-verify`.
