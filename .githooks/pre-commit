@@ -1,0 +1,17 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+if ! command -v trufflehog >/dev/null 2>&1; then
+  echo "pre-commit: 'trufflehog' not found in PATH, cannot scan for secrets." >&2
+  echo "Install TruffleHog first (see README.md, section 'Secret scanning'), then retry the commit." >&2
+  exit 1
+fi
+
+repo_root="$(git rev-parse --show-toplevel)"
+cd "$repo_root"
+
+if ! trufflehog filesystem . --fail; then
+  echo "pre-commit: TruffleHog found potential secrets, commit blocked." >&2
+  echo "If this is a false positive, bypass the hook once with: git commit --no-verify" >&2
+  exit 1
+fi
