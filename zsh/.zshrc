@@ -59,6 +59,8 @@ source ~/.zsh/zoxide
 source ~/.zsh/antigravity
 source ~/.zsh/pnpm
 
+[ -f ~/.zsh/terminalist ] && source ~/.zsh/terminalist
+
 # do not remove the trailing slash on path
 setopt no_auto_remove_slash
 
