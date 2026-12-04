@@ -1,0 +1,3 @@
+# Default owner for all files in the repo.
+# PRs touching any file will request a review from the owners below.
+* @derhofbauer
