@@ -1,0 +1,35 @@
+name: Bug report
+title: "bug: "
+labels: ["bug"]
+description: Report something that is not working as expected.
+body:
+  - type: textarea
+    id: description
+    attributes:
+      label: What happened?
+      description: Describe the bug and what you expected to happen instead.
+      placeholder: Tell us what you saw and what you expected.
+    validations:
+      required: true
+  - type: textarea
+    id: config
+    attributes:
+      label: Relevant configuration
+      description: Paste the relevant dotfile or snippet (remove any secrets!).
+      render: shell
+  - type: textarea
+    id: environment
+    attributes:
+      label: Environment
+      description: OS, shell, tool versions, etc.
+      placeholder: |
+        - OS: macOS 15 / Ubuntu 24.04
+        - Shell: zsh 5.9
+        - Tool: nvim 0.10
+  - type: checkboxes
+    id: secrets
+    attributes:
+      label: Confirmation
+      options:
+        - label: I removed all secrets, tokens, and personal data from this report.
+          required: true
