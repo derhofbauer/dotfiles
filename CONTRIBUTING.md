@@ -29,6 +29,6 @@ stow -R <package>
   secrets are scanned before every commit. CI runs the same scan on every
   push and PR.
 - **Smoke tests**: CI runs rudimentary smoke tests (YAML/JSON validity, shell
-  syntax, stow dry-run) on a self-hosted runner for every push and PR.
+  syntax, stow dry-run) for every push and PR.
 
 Please make sure your changes pass these checks before requesting a review.

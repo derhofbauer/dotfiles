@@ -11,7 +11,7 @@ permissions:
 jobs:
   smoke:
     name: Smoke tests
-    runs-on: self-hosted
+    runs-on: ubuntu-latest
     steps:
       - name: Checkout repository
         uses: actions/checkout@v6
@@ -79,7 +79,6 @@ jobs:
           done
 
       - name: Syntax-check zsh files (if zsh installed)
-        if: ${{ runner.os == 'Linux' }}
         run: |
           if ! command -v zsh >/dev/null; then
             echo "zsh not installed, skipping"
