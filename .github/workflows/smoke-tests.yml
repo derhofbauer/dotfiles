@@ -1,0 +1,130 @@
+name: Smoke tests
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  smoke:
+    name: Smoke tests
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v6
+
+      - name: Validate YAML files parse
+        run: |
+          if ! python3 -c "import yaml" 2>/dev/null; then
+            pip3 install --user pyyaml
+          fi
+          python3 - <<'EOF'
+          import pathlib
+          import sys
+          import yaml
+
+          files = [
+              p for p in pathlib.Path(".").rglob("*")
+              if p.suffix in (".yml", ".yaml") and ".git" not in p.parts
+          ]
+          assert files, "no YAML files found"
+          failed = []
+          for f in sorted(files):
+              try:
+                  yaml.safe_load(f.read_text())
+              except yaml.YAMLError as e:
+                  failed.append(f"{f}: {e}")
+          if failed:
+              print("\n".join(failed))
+              sys.exit(1)
+          print(f"OK: {len(files)} YAML files parsed")
+          EOF
+
+      - name: Validate JSON files parse
+        run: |
+          python3 - <<'EOF'
+          import json
+          import pathlib
+          import sys
+
+          files = [
+              p for p in pathlib.Path(".").rglob("*.json")
+              if ".git" not in p.parts
+          ]
+          assert files, "no JSON files found"
+          failed = []
+          for f in sorted(files):
+              try:
+                  json.loads(f.read_text())
+              except json.JSONDecodeError as e:
+                  failed.append(f"{f}: {e}")
+          if failed:
+              print("\n".join(failed))
+              sys.exit(1)
+          print(f"OK: {len(files)} JSON files parsed")
+          EOF
+
+      - name: Syntax-check bash files
+        run: |
+          mapfile -t files < <(find bash -type f -name "*.sh" -o -type f -name ".bashrc" -o -type f -name "bashrc" -o -type f -name "bash_aliases" -o -type f -name ".bash_aliases" 2>/dev/null; find . -path ./.git -prune -o -type f -name "*.sh" -print)
+          assert_files=()
+          for f in "${files[@]}"; do [ -n "$f" ] && assert_files+=("$f"); done
+          if [ ${#assert_files[@]} -eq 0 ]; then echo "no bash files found"; exit 0; fi
+          for f in "${assert_files[@]}"; do
+            echo "bash -n $f"
+            bash -n "$f" || exit 1
+          done
+
+      - name: Syntax-check zsh files (if zsh installed)
+        run: |
+          if ! command -v zsh >/dev/null; then
+            echo "zsh not installed, skipping"
+            exit 0
+          fi
+          { find zsh -maxdepth 1 -type f \( -name ".zshrc" -o -name ".zprofile" \);
+            find zsh/.zsh -type f 2>/dev/null; } | while read -r f; do
+            echo "zsh -n $f"
+            zsh -n "$f" || exit 1
+          done
+
+      - name: Syntax-check fish files (if fish installed)
+        run: |
+          if ! command -v fish >/dev/null; then
+            echo "fish not installed, skipping"
+            exit 0
+          fi
+          find fish/.config/fish -type f ! -name ".gitkeep" | while read -r f; do
+            echo "fish --no-execute $f"
+            fish --no-execute "$f" || exit 1
+          done
+
+      - name: Syntax-check Lua files (if luac installed)
+        run: |
+          if ! command -v luac >/dev/null; then
+            echo "luac not installed, skipping"
+            exit 0
+          fi
+          find nvim -type f -name "*.lua" | while read -r f; do
+            luac -p "$f" || exit 1
+          done
+          echo "OK: lua files parsed"
+
+      - name: Dry-run stow for every package (if stow installed)
+        run: |
+          if ! command -v stow >/dev/null; then
+            echo "stow not installed, skipping"
+            exit 0
+          fi
+          cd "$RUNNER_TEMP"
+          for pkg in "$GITHUB_WORKSPACE"/*/; do
+            name=$(basename "$pkg")
+            case "$name" in .git|.github|.githooks) continue;; esac
+            target="$RUNNER_TEMP/stow-target-$name"
+            mkdir -p "$target"
+            echo "stow --simulate $name"
+            stow --simulate --dir "$GITHUB_WORKSPACE" --target "$target" --ignore=DS_Store "$name" || exit 1
+          done
+          echo "OK: all packages stow cleanly (simulated)"

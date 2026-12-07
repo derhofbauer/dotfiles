@@ -1,0 +1,22 @@
+name: Feature request
+title: "feat: "
+labels: ["enhancement"]
+description: Suggest an idea or improvement for a dotfile/package.
+body:
+  - type: textarea
+    id: description
+    attributes:
+      label: What would you like?
+      description: Describe the feature and why it would be useful.
+    validations:
+      required: true
+  - type: textarea
+    id: package
+    attributes:
+      label: Which package does this affect?
+      description: e.g. zsh, nvim, tmux. Leave empty if it spans multiple packages.
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Alternatives considered
+      description: Any other solutions or configurations you have thought about.
