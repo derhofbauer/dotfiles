@@ -1,8 +1,9 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/jesseduffield/lazygit/master/schema/config.json
 gui:
   switchTabsWithPanelJumpKeys: true
 git:
   autoForwardBranches: none
-keybindings:
+keybinding:
   universal:
     nextTab: <ctrl+k>
     prevTab: <ctrl+j>
