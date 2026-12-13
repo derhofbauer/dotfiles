@@ -2,3 +2,7 @@ gui:
   switchTabsWithPanelJumpKeys: true
 git:
   autoForwardBranches: none
+keybindings:
+  universal:
+    nextTab: <ctrl+k>
+    prevTab: <ctrl+j>
