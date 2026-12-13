@@ -1,5 +1,5 @@
-yazi/.config/yazi/flavors/*
-zsh/.zsh/cache
-nushell/Library/Application Support/nushell/history.txt
-/htop/.config/htop/htop_history
-/zsh/.zsh/terminalist
+common/yazi/.config/yazi/flavors/*
+common/zsh/.zsh/cache
+macos/nushell/Library/Application Support/nushell/history.txt
+common/htop/.config/htop/htop_history
+common/zsh/.zsh/terminalist

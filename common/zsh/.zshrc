@@ -83,6 +83,9 @@ fi
 # Added by Antigravity CLI installer
 export PATH="/Users/alexander/.local/bin:$PATH"
 
+# Allow Terminus to use unsupported newer PHP versions
+export TERMINUS_ALLOW_UNSUPPORTED_NEWER_PHP=true
+
 # tabtab source for packages
 # uninstall by removing these lines
 [[ -f ~/.config/tabtab/zsh/__tabtab.zsh ]] && . ~/.config/tabtab/zsh/__tabtab.zsh || true
