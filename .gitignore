@@ -3,3 +3,4 @@ common/zsh/.zsh/cache
 macos/nushell/Library/Application Support/nushell/history.txt
 common/htop/.config/htop/htop_history
 common/zsh/.zsh/terminalist
+gh/.config/gh/hosts.yml
